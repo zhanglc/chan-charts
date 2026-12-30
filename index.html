@@ -49,9 +49,14 @@
     line-height: 1.45;
   }
   .page {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    width: 100%;
+    margin: 0;
+    padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  @media (max-width: 600px) {
+    .page {
+      padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    }
   }
   .header {
     display: flex;
@@ -373,9 +378,10 @@ function updateReadout(localIdx) {
 function draw() {
   const width = canvasWrap.clientWidth || 360;
   const isCompact = width < 520;
-  const PRICE_H = isCompact ? 270 : 340;
+  const isWide = width >= 1200;
+  const PRICE_H = isCompact ? 270 : (isWide ? 440 : 350);
   const GAP_H = 24;
-  const MACD_H = isCompact ? 110 : 132;
+  const MACD_H = isCompact ? 110 : (isWide ? 160 : 132);
   const PAD_TOP = 24;
   const PAD_BOTTOM = 24;
   const PAD_LEFT = 8;
